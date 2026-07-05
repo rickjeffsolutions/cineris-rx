@@ -1,0 +1,104 @@
+# CinerisRx — .gitignore
+# started this at like 11pm and now it's way past that
+# Reza please do not commit the sensor dumps again. PLEASE.
+# (see incident 2025-11-03, ticket JIRA-8827)
+
+# === private key material ===
+# DO NOT TOUCH. seriously.
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+# los certificados generados van aqui tambien
+certs/generated/
+certs/staging/
+certs/prod/
+# non caricare MAI queste chiavi — Dmitri capisce
+keys/
+secrets/
+.secrets/
+
+# local env junk
+.env
+.env.local
+.env.production
+.env.*.local
+# TODO: move all the hardcoded stuff in config.py to .env before the Q3 audit
+# (said this in March. it is now July.)
+
+# === raw sensor dump files ===
+# these are HUGE and half the time corrupt anyway
+dumps/
+*.sdump
+*.rawsens
+*.chamberdump
+# sensor archives — CR-2291 asked us to keep these off remote
+sensor_logs/raw/
+sensor_logs/archive/
+data/raw/
+data/incoming/
+*.bin.gz
+# firehose output from the TC-9 units (don't ask)
+tc9_output/
+*.tc9
+*.tc9.bak
+
+# === generated certificate PDFs ===
+output/certs/
+output/pdfs/
+output/compliance/
+reports/generated/
+*.cert.pdf
+*.epa_cert.pdf
+compliance_output/
+# Fatima — yes this includes the signed ones too. all of them.
+signed_certs/
+
+# === build artifacts ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+dist/
+build/
+*.egg-info/
+.eggs/
+venv/
+.venv/
+env/
+
+# === misc OS garbage I keep forgetting ===
+.DS_Store
+.DS_Store?
+Thumbs.db
+desktop.ini
+# ugh
+*.swp
+*.swo
+*~
+\#*\#
+
+# === logs ===
+# not the structured ones, those should be committed (!!ask Marcus!!)
+logs/
+*.log
+# mais pas les logs d'audit — ceux-là restent dans le repo
+!audit_trail/
+!audit_trail/**
+
+# === IDE ===
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+
+# temp / scratch work
+scratch/
+tmp/
+*.tmp
+TODO_local.txt
+notes_*.txt
+# pourquoi est-ce que j'ai 6 fichiers notes_backup*.txt sur ma machine
